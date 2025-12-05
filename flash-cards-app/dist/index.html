@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Flash cards app</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Flashcards Naty</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Tipografía bonita -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7ff;
+      --bg-card: #ffffff;
+      --accent: #a855f7;
+      --accent-soft: #f3e8ff;
+      --border-soft: #e4d4ff;
+      --text-main: #1f2933;
+      --text-muted: #6b7280;
+      --success: #22c55e;   /* Aprendido */
+      --warning: #eab308;   /* Duda */
+      --danger: #ef4444;    /* No sé */
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.12);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --transition: 0.22s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #f9eaff 0, #faf7ff 38%, #f4f4ff 100%);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1100px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(18px);
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+      padding: 24px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title-pill {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .title-block p {
+      margin: 3px 0 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .tagline {
+      font-size: 0.8rem;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px dashed var(--border-soft);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      body {
+        padding: 12px;
+      }
+      .app-shell {
+        border-radius: 22px;
+        padding: 18px;
+      }
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 16px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-header span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .chip {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: #f3f4ff;
+      color: #4b5563;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      resize: vertical;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      padding: 10px 12px;
+      font-family: "Poppins", system-ui, sans-serif;
+      font-size: 0.85rem;
+      background: #fcfbff;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.25);
+      background: #ffffff;
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    .file-input-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .file-input-wrapper input[type="file"] {
+      font-size: 0.78rem;
+      max-width: 190px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 8px 15px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: #ffffff;
+      box-shadow: 0 10px 20px rgba(168, 85, 247, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 28px rgba(168, 85, 247, 0.4);
+    }
+
+    .btn-soft {
+      background: #f3f4ff;
+      color: #4b5563;
+    }
+
+    .btn-soft:hover {
+      background: #e5e7ff;
+    }
+
+    .btn-ghost {
+      border-radius: var(--radius-pill);
+      border: 1px dashed var(--border-soft);
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: var(--transition);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #fdf9ff;
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Tarjeta de estudio */
+
+    .study-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 100%;
+    }
+
+    .card-shell {
+      flex: 1;
+      min-height: 210px;
+      background: radial-gradient(circle at top left, #f9eaff 0, #ffffff 40%, #fdf2ff 100%);
+      border-radius: 24px;
+      border: 1px solid #ede9fe;
+      padding: 16px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-label {
+      position: absolute;
+      top: 12px;
+      left: 16px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.6);
+      color: #f9fafb;
+      font-size: 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      backdrop-filter: blur(10px);
+    }
+
+    .card-label small {
+      opacity: 0.85;
+      font-size: 0.7rem;
+    }
+
+    .card-body {
+      margin-top: 20px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .card-front, .card-back {
+      transition: opacity var(--transition), transform var(--transition);
+    }
+
+    .card-front.hidden, .card-back.hidden {
+      opacity: 0;
+      position: absolute;
+      pointer-events: none;
+      transform: translateY(4px);
+    }
+
+    .card-front.visible, .card-back.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-front h3,
+    .card-back h3 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .card-front p,
+    .card-back p {
+      margin: 0;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--text-main);
+      white-space: pre-wrap;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-flip {
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.8);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #4b5563;
+      transition: var(--transition);
+    }
+
+    .btn-flip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #fdf9ff;
+    }
+
+    .status-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .btn-status {
+      border: none;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #111827;
+      background: #f3f4ff;
+      transition: var(--transition);
+    }
+
+    .btn-status span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+
+    .btn-status.aprendido {
+      background: rgba(34, 197, 94, 0.1);
+      color: #16a34a;
+    }
+
+    .btn-status.aprendido.active {
+      background: #16a34a;
+      color: #ecfdf5;
+    }
+
+    .btn-status.duda {
+      background: rgba(234, 179, 8, 0.12);
+      color: #b45309;
+    }
+
+    .btn-status.duda.active {
+      background: #eab308;
+      color: #fefce8;
+    }
+
+    .btn-status.nose {
+      background: rgba(239, 68, 68, 0.12);
+      color: #b91c1c;
+    }
+
+    .btn-status.nose.active {
+      background: #ef4444;
+      color: #fef2f2;
+    }
+
+    .status-buttons .btn-status:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Progreso y filtros */
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: #f3f4ff;
+      color: #4b5563;
+    }
+
+    .progress-segment {
+      width: 5px;
+      height: 10px;
+      border-radius: 999px;
+      background: #e5e7eb;
+    }
+
+    .progress-segment.aprendido {
+      background: var(--success);
+    }
+    .progress-segment.duda {
+      background: var(--warning);
+    }
+    .progress-segment.nose {
+      background: var(--danger);
+    }
+
+    .progress-bar {
+      position: relative;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #eef2ff;
+      overflow: hidden;
+    }
+
+    .progress-bar-inner {
+      position: absolute;
+      height: 100%;
+      left: 0;
+      top: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--danger), var(--warning), var(--success));
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 0.2s ease-out;
+    }
+
+    .filter-select {
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      background: #f9fafb;
+      outline: none;
+      min-width: 150px;
+    }
+
+    .counter {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding: 18px 10px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #f3f4ff;
+      color: #4b5563;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #a855f7;
+    }
+
+    .saved-indicator {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .saved-indicator span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.16);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="title-block">
+        <h1>
+          Flashcards de estudio
+          <span class="title-pill">modo law school</span>
+        </h1>
+        <p>Subes tu apunte, se generan las tarjetas y vas marcando Aprendido / Duda / No sé. Todo se guarda en tu navegador.</p>
+      </div>
+      <div class="tagline">
+        💡 Tip: primero responde, luego voltea la tarjeta para chequear.
+      </div>
+    </header>
+
+    <main>
+      <!-- Panel de carga y configuración -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>1. Carga tu material</h2>
+            <span>Puedes pegar texto o subir un .txt</span>
+          </div>
+          <div class="pill-badge">
+            <span class="pill-dot"></span>
+            Autogenerador de flashcards
+          </div>
+        </div>
+
+        <textarea id="inputText" placeholder="Ejemplo de formato recomendado:
+
+Pregunta 1 :: Respuesta 1
+Principio de protección al trabajador :: Es un principio informador que...
+
+Cada línea genera una flashcard. 
+Si no hay '::', la primera línea será el frente y las demás el reverso."></textarea>
+
+        <div class="input-row">
+          <div class="file-input-wrapper">
+            <input type="file" id="fileInput" accept=".txt,.md" />
+            <span>o pega directamente desde tu apunte</span>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="btn btn-soft" id="btnSample">
+              Usar mini ejemplo
+            </button>
+            <button class="btn btn-primary" id="btnGenerate">
+              Generar flashcards
+            </button>
+          </div>
+        </div>
+
+        <div class="hint">
+          <strong>Cómo se generan las tarjetas:</strong><br />
+          • Cada línea = una tarjeta, idealmente con el formato <code>Frente :: Reverso</code>.<br />
+          • Si un bloque tiene varias líneas, se toma la primera como frente y el resto como reverso.<br />
+          • Más adelante puedes volver a pegar nuevo material y regenerar.
+        </div>
+
+        <div class="hint">
+          <span class="saved-indicator">
+            <span class="dot"></span> Se guarda automáticamente en este navegador (localStorage).
+          </span>
+        </div>
+      </section>
+
+      <!-- Panel de estudio -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>2. Estudia tus flashcards</h2>
+            <span>Marca cada tarjeta como Aprendido, Duda o No sé</span>
+          </div>
+          <div class="chip" id="totalCardsChip">0 tarjetas</div>
+        </div>
+
+        <div class="study-wrapper">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <div class="progress-pill">
+                <div class="progress-segment aprendido"></div>
+                <div class="progress-segment duda"></div>
+                <div class="progress-segment nose"></div>
+                <span id="progressText">0% revisado</span>
+              </div>
+              <div class="counter" id="statusCounter">
+                0 aprendido · 0 dudas · 0 no sé
+              </div>
+            </div>
+            <div class="toolbar-right">
+              <select id="filterSelect" class="filter-select">
+                <option value="todas">Ver: todas</option>
+                <option value="pendientes">Sólo sin clasificar</option>
+                <option value="aprendido">Sólo aprendidas</option>
+                <option value="duda">Sólo dudas</option>
+                <option value="nose">Sólo no sé</option>
+              </select>
+              <button class="btn-ghost" id="btnResetStatuses">
+                Reiniciar estados
+              </button>
+            </div>
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-bar-inner" id="progressBarInner"></div>
+          </div>
+
+          <div class="card-shell" id="cardShell">
+            <div class="card-label">
+              <span id="cardIndexLabel">0 / 0</span>
+              <small id="cardStatusLabel">sin clasificar</small>
+            </div>
+            <div class="card-body" id="cardBody">
+              <div class="card-front visible" id="cardFront">
+                <h3>Sin tarjetas aún</h3>
+                <p>Primero genera tus flashcards desde el panel de la izquierda.</p>
+              </div>
+              <div class="card-back hidden" id="cardBack">
+                <h3>Reverso</h3>
+                <p>Aquí aparecerá la respuesta o desarrollo.</p>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn-flip" id="btnFlip">
+                Voltear tarjeta
+              </button>
+              <div class="status-buttons">
+                <button class="btn-status aprendido" data-status="aprendido">
+                  <span class="dot"></span> Aprendido
+                </button>
+                <button class="btn-status duda" data-status="duda">
+                  <span class="dot"></span> Duda
+                </button>
+                <button class="btn-status nose" data-status="nose">
+                  <span class="dot"></span> No sé
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="empty-state" id="emptyState" style="display:none;">
+            No hay tarjetas para este filtro. Cambia el filtro o genera nuevas flashcards.
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const inputText = document.getElementById("inputText");
+    const fileInput = document.getElementById("fileInput");
+    const btnSample = document.getElementById("btnSample");
+    const btnGenerate = document.getElementById("btnGenerate");
+
+    const cardShell = document.getElementById("cardShell");
+    const cardFront = document.getElementById("cardFront");
+    const cardBack = document.getElementById("cardBack");
+    const cardBody = document.getElementById("cardBody");
+    const btnFlip = document.getElementById("btnFlip");
+
+    const statusButtons = document.querySelectorAll(".btn-status");
+    const cardIndexLabel = document.getElementById("cardIndexLabel");
+    const cardStatusLabel = document.getElementById("cardStatusLabel");
+    const totalCardsChip = document.getElementById("totalCardsChip");
+
+    const filterSelect = document.getElementById("filterSelect");
+    const btnResetStatuses = document.getElementById("btnResetStatuses");
+    const progressText = document.getElementById("progressText");
+    const progressBarInner = document.getElementById("progressBarInner");
+    const statusCounter = document.getElementById("statusCounter");
+    const emptyState = document.getElementById("emptyState");
+
+    const STORAGE_KEY = "flashcards_auto_app_v1";
+
+    const state = {
+      cards: [],
+      currentIndex: 0,
+      filter: "todas",
+      showBack: false,
+    };
+
+    function saveToStorage() {
+      try {
+        const payload = {
+          cards: state.cards,
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {
+        console.warn("No se pudo guardar en localStorage", e);
+      }
+    }
+
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const payload = JSON.parse(raw);
+        if (payload && Array.isArray(payload.cards)) {
+          state.cards = payload.cards;
+          state.currentIndex = 0;
+          state.showBack = false;
+          updateUI();
+        }
+      } catch (e) {
+        console.warn("No se pudo leer de localStorage", e);
+      }
+    }
+
+    function parseTextToCards(text) {
+      const lines = text
+        .split("\n")
+        .map((l) => l.trim())
+        .filter((l) => l.length > 0);
+
+      const cards = [];
+      for (let line of lines) {
+        let front = "";
+        let back = "";
+        if (line.includes("::")) {
+          const [f, ...rest] = line.split("::");
+          front = f.trim();
+          back = rest.join("::").trim();
+        } else {
+          // Si no hay ::, toda la línea como frente, reverso vacío (para definitions cortas)
+          front = line.trim();
+          back = "";
+        }
+        if (front) {
+          cards.push({
+            id: Date.now().toString() + "-" + Math.random().toString(36).slice(2),
+            front,
+            back,
+            status: null, // "aprendido", "duda", "nose"
+          });
+        }
+      }
+      return cards;
+    }
+
+    function getFilteredCards() {
+      const { cards, filter } = state;
+      if (filter === "todas") return cards;
+      if (filter === "pendientes") return cards.filter((c) => c.status == null);
+      return cards.filter((c) => c.status === filter);
+    }
+
+    function clampCurrentIndex() {
+      const filtered = getFilteredCards();
+      if (filtered.length === 0) {
+        state.currentIndex = 0;
+        return;
+      }
+      if (state.currentIndex >= filtered.length) {
+        state.currentIndex = filtered.length - 1;
+      }
+      if (state.currentIndex < 0) {
+        state.currentIndex = 0;
+      }
+    }
+
+    function updateStatusButtons(currentCard) {
+      statusButtons.forEach((btn) => {
+        const s = btn.getAttribute("data-status");
+        if (currentCard && currentCard.status === s) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+        }
+      });
+    }
+
+    function updateProgress() {
+      const total = state.cards.length;
+      if (total === 0) {
+        progressText.textContent = "0% revisado";
+        progressBarInner.style.transform = "scaleX(0)";
+        statusCounter.textContent = "0 aprendido · 0 dudas · 0 no sé";
+        totalCardsChip.textContent = "0 tarjetas";
+        return;
+      }
+
+      const aprendidos = state.cards.filter((c) => c.status === "aprendido").length;
+      const dudas = state.cards.filter((c) => c.status === "duda").length;
+      const nose = state.cards.filter((c) => c.status === "nose").length;
+      const clasificados = aprendidos + dudas + nose;
+      const pct = Math.round((clasificados / total) * 100);
+
+      progressText.textContent = `${pct}% revisado`;
+      progressBarInner.style.transform = `scaleX(${pct / 100})`;
+
+      statusCounter.textContent = `${aprendidos} aprendido · ${dudas} dudas · ${nose} no sé`;
+      totalCardsChip.textContent = `${total} tarjeta${total === 1 ? "" : "s"}`;
+    }
+
+    function getStatusLabel(card) {
+      if (!card || !card.status) return "sin clasificar";
+      if (card.status === "aprendido") return "aprendido ✅";
+      if (card.status === "duda") return "duda ❓";
+      if (card.status === "nose") return "no sé 🧠";
+      return "sin clasificar";
+    }
+
+    function updateCardUI() {
+      const filtered = getFilteredCards();
+      if (filtered.length === 0 || state.cards.length === 0) {
+        cardFront.querySelector("h3").textContent = "Sin tarjetas para mostrar";
+        cardFront.querySelector("p").textContent =
+          state.cards.length === 0
+            ? "Genera flashcards en el panel de la izquierda."
+            : "No hay tarjetas con este filtro. Prueba cambiando el filtro o reseteando estados.";
+        cardBack.querySelector("h3").textContent = "Reverso";
+        cardBack.querySelector("p").textContent = "";
+        cardIndexLabel.textContent = `0 / ${state.cards.length}`;
+        cardStatusLabel.textContent = "—";
+        emptyState.style.display = "block";
+        return;
+      }
+      emptyState.style.display = "none";
+
+      clampCurrentIndex();
+      const card = filtered[state.currentIndex];
+      const realIndex = state.cards.findIndex((c) => c.id === card.id);
+
+      cardFront.querySelector("h3").textContent = "Frente";
+      cardFront.querySelector("p").textContent = card.front;
+
+      cardBack.querySelector("h3").textContent =
+        card.back && card.back.trim().length > 0 ? "Reverso" : "Detalle";
+      cardBack.querySelector("p").textContent =
+        card.back && card.back.trim().length > 0
+          ? card.back
+          : "(No agregaste reverso. Puedes usar el frente como definición corta.)";
+
+      cardIndexLabel.textContent = `${realIndex + 1} / ${state.cards.length}`;
+      cardStatusLabel.textContent = getStatusLabel(card);
+
+      updateStatusButtons(card);
+    }
+
+    function setShowBack(showBack) {
+      state.showBack = showBack;
+      if (showBack) {
+        cardFront.classList.remove("visible");
+        cardFront.classList.add("hidden");
+        cardBack.classList.remove("hidden");
+        cardBack.classList.add("visible");
+      } else {
+        cardBack.classList.remove("visible");
+        cardBack.classList.add("hidden");
+        cardFront.classList.remove("hidden");
+        cardFront.classList.add("visible");
+      }
+    }
+
+    function updateUI() {
+      updateProgress();
+      setShowBack(false);
+      updateCardUI();
+    }
+
+    function goToNextCard() {
+      const filtered = getFilteredCards();
+      if (filtered.length === 0) return;
+      if (state.currentIndex < filtered.length - 1) {
+        state.currentIndex++;
+      } else {
+        state.currentIndex = 0;
+      }
+      setShowBack(false);
+      updateCardUI();
+    }
+
+    // Eventos
+
+    btnSample.addEventListener("click", () => {
+      const example = `Principio de protección :: El derecho del trabajo protege preferentemente al trabajador en atención a su situación de subordinación.
+Autonomía de la voluntad :: Las partes pueden regular sus relaciones laborales dentro de los márgenes de la ley.
+Indemnización por años de servicio :: Beneficio económico que el empleador debe pagar al trabajador en ciertos casos de término de contrato.`;
+      inputText.value = example;
+    });
+
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        inputText.value = evt.target.result;
+      };
+      reader.readAsText(file, "utf-8");
+    });
+
+    btnGenerate.addEventListener("click", () => {
+      const text = inputText.value.trim();
+      if (!text) {
+        alert("Pega o carga algún texto para generar flashcards.");
+        return;
+      }
+      const cards = parseTextToCards(text);
+      if (cards.length === 0) {
+        alert("No se pudo generar ninguna tarjeta. Revisa el formato del texto.");
+        return;
+      }
+      state.cards = cards;
+      state.currentIndex = 0;
+      state.filter = "todas";
+      filterSelect.value = "todas";
+      state.showBack = false;
+      saveToStorage();
+      updateUI();
+    });
+
+    btnFlip.addEventListener("click", () => {
+      setShowBack(!state.showBack);
+    });
+
+    cardBody.addEventListener("click", () => {
+      setShowBack(!state.showBack);
+    });
+
+    statusButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const status = btn.getAttribute("data-status");
+        const filtered = getFilteredCards();
+        if (filtered.length === 0) return;
+        const card = filtered[state.currentIndex];
+
+        const idx = state.cards.findIndex((c) => c.id === card.id);
+        if (idx === -1) return;
+
+        if (state.cards[idx].status === status) {
+          state.cards[idx].status = null;
+        } else {
+          state.cards[idx].status = status;
+        }
+
+        saveToStorage();
+        updateUI();
+        // Avanza automáticamente a la siguiente tarjeta
+        goToNextCard();
+      });
+    });
+
+    filterSelect.addEventListener("change", (e) => {
+      state.filter = e.target.value;
+      state.currentIndex = 0;
+      state.showBack = false;
+      updateUI();
+    });
+
+    btnResetStatuses.addEventListener("click", () => {
+      if (!confirm("¿Reiniciar el estado de todas las tarjetas?")) return;
+      state.cards = state.cards.map((c) => ({ ...c, status: null }));
+      saveToStorage();
+      updateUI();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const filtered = getFilteredCards();
+      if (filtered.length === 0) return;
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        setShowBack(!state.showBack);
+      } else if (e.key === "ArrowRight") {
+        goToNextCard();
+      } else if (e.key === "1") {
+        // Aprendido
+        const btn = document.querySelector('.btn-status.aprendido');
+        btn && btn.click();
+      } else if (e.key === "2") {
+        // Duda
+        const btn = document.querySelector('.btn-status.duda');
+        btn && btn.click();
+      } else if (e.key === "3") {
+        // No sé
+        const btn = document.querySelector('.btn-status.nose');
+        btn && btn.click();
+      }
+    });
+
+    // Cargar datos previos si existen
+    loadFromStorage();
+  </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
